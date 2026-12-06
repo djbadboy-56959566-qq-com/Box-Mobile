@@ -1,5 +1,7 @@
 # Box-Mobile — 黑盒子手机版（竖屏）
 
+[![Box-Mobile Build](https://github.com/djbadboy-56959566-qq-com/Box-Mobile/actions/workflows/test.yml/badge.svg)](https://github.com/djbadboy-56959566-qq-com/Box-Mobile/actions/workflows/test.yml)
+
 从 [takagen99/Box](https://github.com/takagen99/Box)（黑盒子，T 版）fork，改成竖屏手机版。
 上游基线：`258a5fe`（2026-02-27）。
 
