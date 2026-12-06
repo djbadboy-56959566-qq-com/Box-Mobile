@@ -1,7 +1,5 @@
 # Box-Mobile — 黑盒子手机版（竖屏）
 
-[![Box-Mobile Build](https://github.com/djbadboy-56959566-qq-com/Box-Mobile/actions/workflows/test.yml/badge.svg)](https://github.com/djbadboy-56959566-qq-com/Box-Mobile/actions/workflows/test.yml)
-
 从 [takagen99/Box](https://github.com/takagen99/Box)（黑盒子，T 版）fork，改成竖屏手机版。
 上游基线：`258a5fe`（2026-02-27）。
 
@@ -38,10 +36,14 @@
 编 `assembleArm64GenericNormalRelease` + `assembleArmeabiGenericNormalRelease`，
 产物在 Artifact `Box-Mobile` 里。
 
-## 已知限制
+## 签名
 
-- Release APK 目前是**未签名**的（上游 Box 本来就没有签名配置），不能直接装到手机上；
-  要安装需用合集工作流的 TVBoxOSC.jks 签名，或自己签。先验证能编出来。
+Release APK 用合集共用的测试 key 签名：`.github/workflows/TVBoxOSC.jks`，
+别名 `TVBoxOSC`，两个密码都是 `TVBoxOSC`（和合集工作流签白/黑盒子同一把 key，
+已公开在合集仓库里）。构建工作流里 `Release Apk Sign` 一步注入签名配置
+（v1+v2 签名），`Verify APK signature (apksigner)` 一步校验签名，验不过就失败。
+
+## 已知限制
 - 只有首页、分类、详情做了竖屏专用布局；设置页、搜索页、直播页等沿用 TV 版布局，
   竖屏下能用，但部分弹窗、筛选界面仍是 TV 尺寸，需要真机验证后继续调。
 - 播放页横屏全屏依赖播放器自身的旋转切换，竖屏下视频是竖向 letterbox。
