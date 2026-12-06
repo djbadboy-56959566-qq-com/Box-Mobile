@@ -1,6 +1,7 @@
 package com.github.tvbox.osc.ui.fragment;
 import android.content.res.TypedArray;
 import android.content.Context;
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -202,6 +203,8 @@ public class GridFragment extends BaseLazyFragment {
             mGridView.setLayoutManager(new V7LinearLayoutManager(this.mContext, 1, false));
         } else {
             int spanCount = isBaseOnWidth() ? 5 : 6;
+            // Box-Mobile：竖屏手机一排 3 个海报，横屏 TV 才用 5/6 列
+            if (mContext.getResources().getConfiguration().orientation == Configuration.ORIENTATION_PORTRAIT) spanCount = 3;
             if (style != null) {
                 spanCount = ImgUtil.spanCountByStyle(style, spanCount);
             }

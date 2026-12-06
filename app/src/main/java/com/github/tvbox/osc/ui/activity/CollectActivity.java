@@ -1,6 +1,7 @@
 package com.github.tvbox.osc.ui.activity;
 
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
 import android.view.animation.BounceInterpolator;
@@ -67,7 +68,7 @@ public class CollectActivity extends BaseActivity {
         tvClear = findViewById(R.id.tvClear);
         mGridView = findViewById(R.id.mGridView);
         mGridView.setHasFixedSize(true);
-        mGridView.setLayoutManager(new V7GridLayoutManager(this.mContext, isBaseOnWidth() ? 5 : 6));
+        mGridView.setLayoutManager(new V7GridLayoutManager(this.mContext, this.mContext.getResources().getConfiguration().orientation == Configuration.ORIENTATION_PORTRAIT ? 3 : (isBaseOnWidth() ? 5 : 6)));
         collectAdapter = new CollectAdapter();
         mGridView.setAdapter(collectAdapter);
         tvDelete.setOnClickListener(new View.OnClickListener() {

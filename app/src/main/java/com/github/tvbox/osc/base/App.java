@@ -83,13 +83,8 @@ public class App extends MultiDexApplication {
                 .setSupportDP(false)
                 .setSupportSP(false)
                 .setSupportSubunits(Subunits.MM);
-        // 修复 Android 14+：冷启动时 ScreenUtils 可能获取到竖屏宽度，导致 xdpi 计算错误、UI 变小
-        int screenWidth = AutoSizeConfig.getInstance().getScreenWidth();
-        int screenHeight = AutoSizeConfig.getInstance().getScreenHeight();
-        if (screenWidth < screenHeight) {
-            AutoSizeConfig.getInstance().setScreenWidth(screenHeight);
-            AutoSizeConfig.getInstance().setScreenHeight(screenWidth);
-        }
+        // Box-Mobile（竖屏版）：不要把竖屏宽高互换成横屏，AutoSize 应按真实竖屏尺寸缩放，
+        // 否则竖屏下 UI 会按横屏比例放大、溢出。横屏 TV 版才需要上面那段互换逻辑。
         PlayerHelper.init();
 
         // Delete Cache

@@ -1,6 +1,7 @@
 package com.github.tvbox.osc.ui.activity;
 
 import android.content.Context;
+import android.content.res.Configuration;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
@@ -87,7 +88,7 @@ public class AppsActivity extends BaseActivity {
         tvDelete = findViewById(R.id.tvDelete);
         mGridViewApps = findViewById(R.id.mGridViewApps);
         mGridViewApps.setHasFixedSize(true);
-        mGridViewApps.setLayoutManager(new V7GridLayoutManager(this.mContext, isBaseOnWidth() ? 6 : 7));
+        mGridViewApps.setLayoutManager(new V7GridLayoutManager(this.mContext, this.mContext.getResources().getConfiguration().orientation == Configuration.ORIENTATION_PORTRAIT ? 3 : (isBaseOnWidth() ? 6 : 7)));
         appsAdapter = new AppsAdapter();
         mGridViewApps.setAdapter(appsAdapter);
         tvDelete.setOnClickListener(new View.OnClickListener() {

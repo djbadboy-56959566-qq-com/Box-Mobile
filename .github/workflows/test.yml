@@ -1,31 +1,65 @@
-name: Test Build
+name: Box-Mobile Build
 
+# 黑盒子手机版（竖屏）：从 takagen99/Box fork，竖屏移植。
+# v1 只编通用版 + java 版 + 32/64 位两个包（python / 海信版后续再加）。
+# Release APK 目前是未签名的（上游 Box 本来就没有签名配置），
+# 先验证能编出来；要装到手机上需在合集工作流里用 TVBoxOSC.jks 签名，
+# 或本地用自己的 keystore 签。
 on:
-#  push:
-#    branches:
-#      - main
-#  pull_request:
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v3
+      - name: Checkout
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Build With Gradle
+
+      - name: Setup Python 3.8
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.8'
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install lxml ujson pyquery requests jsonpath cachetools pycryptodome beautifulsoup4
+
+      - name: Fix pyramid buildPython path
+        run: |
+          # pyramid 里写的是 Windows 的 Python 路径，删掉，改用系统 Python
+          sed -i '/buildPython.*python.exe/d' pyramid/build.gradle
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v3
+
+      - name: Build With Gradle (v1: generic + java, arm64 + armeabi)
         run: |
           chmod +x gradlew
-          ./gradlew assemblerelease --build-cache --parallel --daemon --warning-mode all
+          ./gradlew assembleArm64GenericNormalRelease assembleArmeabiGenericNormalRelease --build-cache --parallel --daemon --warning-mode all
+
       - name: Prepare App
         run: |
-          mkdir -p ${{ github.workspace }}/apk/
-          for file in `find ~ -name "*.apk" -print`; do
-            mv "$file" ${{ github.workspace }}/apk/
+          rm -rf apk/
+          mkdir -p apk/
+          tag=$(git log --date=format:'%Y%m%d-%H%M' --pretty=format:%cd HEAD -1)
+          for file in $(find app/build/outputs/apk -name "*.apk" -print); do
+            base=$(basename "$file")
+            mv "$file" "apk/TVBox_Box-Mobile_${tag}-${base#TVBox_release-}"
           done
+          ls -lh apk/
+
       - name: Upload App To Artifact
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
-          name: com.github.tvbox.osc
-          path: ${{ github.workspace }}/apk/*
+          name: Box-Mobile
+          path: apk/*

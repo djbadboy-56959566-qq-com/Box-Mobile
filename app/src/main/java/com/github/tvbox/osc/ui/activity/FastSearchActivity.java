@@ -1,6 +1,7 @@
 package com.github.tvbox.osc.ui.activity;
 
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
 import android.view.animation.BounceInterpolator;// 添加选中放大效果
@@ -192,7 +193,7 @@ public class FastSearchActivity extends BaseActivity {
             }
         });
         // mGridView.setHasFixedSize(true);
-        mGridView.setLayoutManager(new V7GridLayoutManager(this.mContext, isBaseOnWidth() ? 4 : 5));
+        mGridView.setLayoutManager(new V7GridLayoutManager(this.mContext, this.mContext.getResources().getConfiguration().orientation == Configuration.ORIENTATION_PORTRAIT ? 3 : (isBaseOnWidth() ? 4 : 5)));
 
         searchAdapter = new FastSearchAdapter();
         mGridView.setAdapter(searchAdapter);
@@ -220,7 +221,7 @@ public class FastSearchActivity extends BaseActivity {
             }
         });
 
-        mGridViewFilter.setLayoutManager(new V7GridLayoutManager(this.mContext, isBaseOnWidth() ? 4 : 5));
+        mGridViewFilter.setLayoutManager(new V7GridLayoutManager(this.mContext, this.mContext.getResources().getConfiguration().orientation == Configuration.ORIENTATION_PORTRAIT ? 3 : (isBaseOnWidth() ? 4 : 5)));
         searchAdapterFilter = new FastSearchAdapter();
         mGridViewFilter.setAdapter(searchAdapterFilter);
         searchAdapterFilter.setOnItemClickListener(new BaseQuickAdapter.OnItemClickListener() {

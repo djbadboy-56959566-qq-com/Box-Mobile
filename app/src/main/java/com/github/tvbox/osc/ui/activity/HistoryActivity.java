@@ -1,6 +1,7 @@
 package com.github.tvbox.osc.ui.activity;
 
 import android.os.Bundle;
+import android.content.res.Configuration;
 import android.view.View;
 import android.view.animation.BounceInterpolator;
 import android.widget.ImageView;
@@ -70,7 +71,7 @@ public class HistoryActivity extends BaseActivity {
         tvClear = findViewById(R.id.tvClear);
         mGridView = findViewById(R.id.mGridView);
         mGridView.setHasFixedSize(true);
-        mGridView.setLayoutManager(new V7GridLayoutManager(this.mContext, isBaseOnWidth() ? 5 : 6));
+        mGridView.setLayoutManager(new V7GridLayoutManager(this.mContext, this.mContext.getResources().getConfiguration().orientation == Configuration.ORIENTATION_PORTRAIT ? 3 : (isBaseOnWidth() ? 5 : 6)));
         historyAdapter = new HistoryAdapter();
         mGridView.setAdapter(historyAdapter);
         tvDelete.setOnClickListener(new View.OnClickListener() {
