@@ -42,7 +42,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v3
 
-      - name: Build With Gradle (v1: generic + java, arm64 + armeabi)
+      - name: "Build With Gradle (v1 generic + java, arm64 + armeabi)"
         run: |
           chmod +x gradlew
           ./gradlew assembleArm64GenericNormalRelease assembleArmeabiGenericNormalRelease --build-cache --parallel --daemon --warning-mode all
