@@ -35,6 +35,12 @@ jobs:
           # pyramid 里写的是 Windows 的 Python 路径，删掉，改用系统 Python
           sed -i '/buildPython.*python.exe/d' pyramid/build.gradle
 
+      - name: Setup local.properties
+        run: |
+          # Chaquopy 在配置 :pyramid 时会读 local.properties，没有就直接报错
+          # （合集工作流里也有这一步）
+          echo "" > local.properties
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
