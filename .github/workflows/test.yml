@@ -85,7 +85,11 @@ jobs:
           APKSIGNER=$(ls ${ANDROID_SDK_ROOT:-$ANDROID_HOME}/build-tools/*/apksigner 2>/dev/null | sort -V | tail -1)
           if [ -z "$APKSIGNER" ]; then APKSIGNER=$(find /usr/lib/android-sdk /opt/android* $HOME -name apksigner -type f 2>/dev/null | sort -V | tail -1); fi
           echo "apksigner: $APKSIGNER"
-          "$APKSIGNER" verify --verbose --print-certs apk/*.apk
+          # apksigner verify 只接受一个 APK，一次验一个（两个包都要过）
+          for f in apk/*.apk; do
+            echo "== $f =="
+            "$APKSIGNER" verify --verbose --print-certs "$f"
+          done
 
       - name: Upload App To Artifact
         uses: actions/upload-artifact@v4
